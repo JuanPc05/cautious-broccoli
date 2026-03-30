@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HapiBank — Digital Alchemy Vault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ====== LANDING PAGE ====== -->
+    <div id="view-landing" class="view active">
+      <nav class="landing-nav">
+        <div class="logo">HAPI<span>BANK</span></div>
+        <div class="nav-links">
+          <a href="#" class="nav-link active">Inicio</a>
+          <a href="#" class="nav-link">Productos</a>
+          <a href="#" class="nav-link">Empresas</a>
+          <a href="#" class="nav-link">Soporte</a>
+        </div>
+        <div class="nav-actions">
+          <button class="btn-ghost" onclick="showView('login')">Login</button>
+          <button class="btn-neon" onclick="showView('register')">
+            Open Account
+          </button>
+        </div>
+        <button class="hamburger" onclick="toggleMobileNav()">☰</button>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-badge">● LIVE IN THE FUTURE</div>
+        <h1 class="hero-title">
+          Tu dinero,<br /><span class="neon-text"
+            >al estilo del<br />futuro</span
+          >
+        </h1>
+        <p class="hero-sub">
+          El banco virtual que habla tu idioma. Sin comisiones,<br />100%
+          digital y diseñado para la nueva generación.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-neon large" onclick="showView('register')">
+            Abrir Cuenta →
+          </button>
+          <button class="btn-ghost large" onclick="showView('login')">
+            Explorar Productos
+          </button>
+        </div>
+        <div class="hero-social-proof">
+          <div class="avatars">
+            <div class="av av1"></div>
+            <div class="av av2"></div>
+            <div class="av av3"></div>
+          </div>
+          <span>+500k ya están en el futuro</span>
+        </div>
+        <div class="hero-card-preview">
+          <div class="mini-card">
+            <div class="mini-card-label">Tu Balance</div>
+            <div class="mini-card-amount">$12,450.00</div>
+            <div class="mini-card-globe">🌐</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features-section">
+        <h2 class="section-title">Finanzas sin límites</h2>
+        <p class="section-sub">
+          La tecnología más avanzada para darte el control total de tu dinero,
+          sin letras pequeñas.
+        </p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon cyan">⚡</div>
+            <h3>Transferencias Rápidas</h3>
+            <p>
+              Envía y recibe dinero en milisegundos. Sin esperas, sin
+              complicaciones, a cualquier parte del mundo.
+            </p>
+            <div class="feature-stat">
+              <span class="stat-label">INSTANTÁNEO</span
+              ><span class="stat-val">0.02s</span>
+            </div>
+          </div>
+          <div class="feature-card dark-feature">
+            <div class="feature-icon neon">🛡</div>
+            <h3>Máxima Seguridad</h3>
+            <p>
+              Cifrado de grado militar y autenticación biométrica de última
+              generación.
+            </p>
+            <div class="security-visual">🔐</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon green">🕐</div>
+            <h3>Acceso 24/7</h3>
+            <p>
+              Estamos contigo en cada hora, soporte real por humanos siempre que
+              lo necesites.
+            </p>
+            <div class="status-pill">● SYSTEM ONLINE</div>
+          </div>
+          <div class="feature-card">
+            <div class="donut-wrap">
+              <div class="donut">82%</div>
+            </div>
+            <h3>Tus metas, visualizadas</h3>
+            <p>
+              Usa nuestro Hapi-Vantes para seguir el progreso de tus ahorros en
+              tiempo real.
+            </p>
+            <button class="btn-outline-sm">Configurar Meta</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <h2>El futuro no espera.<br />¿Y tú?</h2>
+        <p>
+          Únete a los miles de usuarios que ya transformaron su relación con el
+          dinero.
+        </p>
+        <div class="cta-btns">
+          <button class="btn-neon large" onclick="showView('register')">
+            Abrir mi cuenta ahora
+          </button>
+          <button class="btn-ghost large" onclick="showView('login')">
+            Ver comparativa
+          </button>
+        </div>
+      </section>
+
+      <footer class="landing-footer">
+        <div class="footer-logo">HAPIBANK</div>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Help Center</a>
+          <a href="#">Security</a>
+        </div>
+        <p class="footer-copy">
+          © 2026 HapiBank. Digital Alchemy for the New Generation
+        </p>
+      </footer>
+    </div>
+
+    <!-- ====== LOGIN ====== -->
+    <div id="view-login" class="view auth-view">
+      <div class="auth-bg"></div>
+      <div class="auth-card">
+        <div class="auth-logo-icon">🔐</div>
+        <div class="auth-logo-text">HAPIBANK</div>
+        <div class="auth-tagline">DIGITAL ALCHEMY VAULT</div>
+        <div class="form-group">
+          <label>CORREO ELECTRÓNICO</label>
+          <div class="input-wrap">
+            <span class="input-icon">@</span>
+            <input
+              type="email"
+              id="login-email"
+              placeholder="nombre@ejemplo.com"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>CONTRASEÑA</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="login-pass" placeholder="••••••••" />
+            <span class="input-toggle" onclick="togglePass('login-pass')"
+              >👁</span
+            >
+          </div>
+        </div>
+        <a href="#" class="forgot-link">OLVIDÉ MI CONTRASEÑA</a>
+        <button class="btn-neon full" onclick="doLogin()">
+          INICIAR SESIÓN
+        </button>
+        <p class="auth-switch">
+          ¿No tienes una cuenta?
+          <a href="#" onclick="showView('register')">Crear cuenta</a>
+        </p>
+        <div class="auth-badges">
+          <span>ENCRYPTED 256-BIT</span>
+          <span>GLOBAL ACCESS</span>
+          <span>V.2.0.4</span>
+        </div>
+      </div>
+      <button class="back-btn" onclick="showView('landing')">← Volver</button>
+    </div>
+
+    <!-- ====== REGISTER ====== -->
+    <div id="view-register" class="view auth-view">
+      <div class="auth-bg"></div>
+      <div class="register-card">
+        <div class="reg-header">
+          <div class="logo-sm">DIGITAL ALCHEMIST BANK</div>
+          <div class="theme-toggle">? 🌙</div>
+        </div>
+        <div class="step-indicator">
+          <span id="step-label"
+            >Paso 1 de 2: Configura tu identidad digital</span
+          >
+          <div class="step-bar">
+            <div class="step-fill" id="step-fill" style="width: 50%"></div>
+          </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div id="reg-step1">
+          <h2 class="reg-title neon-text">Información de Cuenta y Producto</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>NOMBRE COMPLETO</label>
+              <div class="input-wrap">
+                <input type="text" id="reg-name" placeholder="John Doe" />
+                <span class="input-icon-r">👤</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>CORREO ELECTRÓNICO</label>
+              <div class="input-wrap">
+                <input
+                  type="email"
+                  id="reg-email"
+                  placeholder="example@alchemy.com"
+                />
+                <span class="input-icon-r">✉</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>NÚMERO DE DOCUMENTO</label>
+              <div class="input-wrap">
+                <input type="text" id="reg-doc" placeholder="123456789" />
+                <span class="input-icon-r">🪪</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>CELULAR</label>
+              <div class="input-wrap">
+                <input
+                  type="tel"
+                  id="reg-phone"
+                  placeholder="+57 300 000 0000"
+                />
+                <span class="input-icon-r">📱</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>NOMBRE DE USUARIO</label>
+              <div class="input-wrap">
+                <input type="text" id="reg-user" placeholder="@alchemist_dev" />
+                <span class="input-icon-r">@</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>CONTRASEÑA</label>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="reg-pass"
+                  placeholder="••••••••••••"
+                />
+                <span class="input-icon-r">🔒</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="product-select-label">Selecciona tu Producto</h3>
+          <div class="product-options">
+            <label class="product-option" onclick="selectProduct(this)">
+              <div class="product-icon">🏦</div>
+              <div class="product-info">
+                <strong>Cuenta Corriente</strong
+                ><span>Sin límites, para un flujo constante.</span>
+              </div>
+              <input type="radio" name="product" value="corriente" />
+              <div class="radio-custom"></div>
+            </label>
+            <label
+              class="product-option selected"
+              onclick="selectProduct(this)"
+            >
+              <div class="product-icon cyan-icon">💰</div>
+              <div class="product-info">
+                <strong>Cuenta de Ahorros</strong
+                ><span>Rendimientos diarios con tecnología IA.</span>
+              </div>
+              <input type="radio" name="product" value="ahorros" checked />
+              <div class="radio-custom active"></div>
+            </label>
+            <label class="product-option" onclick="selectProduct(this)">
+              <div class="product-icon blue-icon">💳</div>
+              <div class="product-info">
+                <strong>Tarjeta de Crédito</strong
+                ><span>0% interés en tus primeros 6 meses.</span>
+              </div>
+              <input type="radio" name="product" value="credito" />
+              <div class="radio-custom"></div>
+            </label>
+          </div>
+          <button class="btn-neon full" onclick="goStep2()">
+            FINALIZAR REGISTRO
+          </button>
+          <p class="reg-terms">
+            Al finalizar el registro, aceptas nuestros términos de alquimia
+            digital y políticas de privacidad.
+          </p>
+        </div>
+
+        <!-- Step 2: Confirmation -->
+        <div id="reg-step2" style="display: none; text-align: center">
+          <div class="step-prog">STEP 2 OF 2</div>
+          <div class="success-icon">✓</div>
+          <h2>¡Cuenta Creada con <span class="neon-text">Éxito!</span></h2>
+          <p>
+            Tu viaje en la alquimia digital ha comenzado. Hemos configurado tu
+            perfil y tu nueva cuenta está lista para operar.
+          </p>
+          <div class="confirm-card">
+            <div class="confirm-row">
+              <span>STATUS</span><span class="status-active">● Active Now</span>
+            </div>
+            <div class="confirm-row">
+              <span>User</span
+              ><span id="confirm-user" class="neon-text">@alex_hapi_24</span>
+            </div>
+            <div class="confirm-row">
+              <span>Product</span
+              ><span id="confirm-product">💰 Cuenta de Ahorros</span>
+            </div>
+            <div class="confirm-row">
+              <span>Reference Number</span
+              ><span class="ref-badge">HP-9923-91X</span>
+            </div>
+          </div>
+          <button class="btn-neon full" onclick="showView('dashboard')">
+            Ir al Dashboard →
+          </button>
+          <a href="#" class="contract-link">📄 VER DETALLES DEL CONTRATO</a>
+        </div>
+      </div>
+      <button class="back-btn" onclick="showView('landing')">← Volver</button>
+    </div>
+
+    <!-- ====== ADMIN PANEL ====== -->
+    <div id="view-admin" class="view admin-view">
+      <div class="admin-sidebar">
+        <div class="admin-logo">ADMINNEXUS</div>
+        <nav class="admin-nav">
+          <div class="admin-logo-sm">ADMINNEXUS</div>
+          <a href="#" class="admin-link active">⊞ Dashboard</a>
+          <a href="#" class="admin-link">👥 Users</a>
+          <a href="#" class="admin-link">📋 Logs</a>
+        </nav>
+      </div>
+      <div class="admin-main">
+        <div class="admin-topbar">
+          <input
+            type="search"
+            placeholder="Global Search"
+            class="admin-search"
+          />
+          <button class="notif-btn">🔔</button>
+          <div class="admin-avatar">T</div>
+        </div>
+        <div class="admin-content">
+          <div class="admin-form-card">
+            <h2>Crear Nuevo Usuario</h2>
+            <p>Ingresa los datos del nuevo administrador o usuario.</p>
+            <div class="form-group">
+              <label>NÚMERO DE DOCUMENTO</label>
+              <div class="input-wrap">
+                <input type="text" placeholder="Ej. 1029384756" />
+                <span class="input-icon-r">🪪</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>NOMBRE COMPLETO</label>
+              <div class="input-wrap">
+                <input type="text" placeholder="Ej. Alejandro Valdés" />
+                <span class="input-icon-r">👤</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>CELULAR</label>
+              <div class="input-wrap">
+                <input type="tel" placeholder="+57 300 000 0000" />
+                <span class="input-icon-r">📱</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>NOMBRE DE USUARIO</label>
+              <div class="input-wrap">
+                <input type="text" placeholder="admin_alejo" />
+                <span class="input-icon-r">@</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>CONTRASEÑA TEMPORAL</label>
+              <div class="input-wrap">
+                <input type="password" placeholder="••••••••" />
+                <span class="input-icon-r">🔒</span>
+              </div>
+            </div>
+            <button class="btn-neon full" onclick="showSuccessModal('admin')">
+              CREAR USUARIO →
+            </button>
+            <a href="#" class="cancel-link" onclick="showView('landing')"
+              >Cancelar Operación</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== USER DASHBOARD ====== -->
+    <div id="view-dashboard" class="view app-view">
+      <nav class="app-nav">
+        <div class="app-logo"><span class="logo-icon">⬡</span> HAPIBANK</div>
+        <div class="app-nav-links">
+          <a href="#" class="app-nav-link active">RESUMEN</a>
+          <a href="#" class="app-nav-link" onclick="showView('transfer')"
+            >TRANSFERIR</a
+          >
+          <a href="#" class="app-nav-link" onclick="showView('deposit')"
+            >PAGOS</a
+          >
+          <a href="#" class="app-nav-link">SOPORTE</a>
+        </div>
+        <div class="app-nav-actions">
+          <button class="icon-btn">🔔</button>
+          <button class="icon-btn">⚙</button>
+          <div class="profile-avatar" onclick="toggleProfileMenu()">A</div>
+        </div>
+      </nav>
+
+      <!-- Profile Dropdown -->
+      <div id="profile-menu" class="profile-menu hidden">
+        <div class="profile-menu-header">
+          <div class="pm-avatar">A</div>
+          <div>
+            <div class="pm-name">Alejandro</div>
+            <div class="pm-level cyan-text">ELITE CYBER NILE</div>
+          </div>
+        </div>
+        <a
+          href="#"
+          class="pm-link"
+          onclick="
+            showView('profile');
+            closeProfileMenu();
+          "
+          >⚙ Mi Perfil →</a
+        >
+        <a
+          href="#"
+          class="pm-link"
+          onclick="
+            showView('product');
+            closeProfileMenu();
+          "
+          >⊞ Ver Productos →</a
+        >
+        <a
+          href="#"
+          class="pm-link danger"
+          onclick="
+            showView('landing');
+            closeProfileMenu();
+          "
+          >⇒ Cerrar Sesión</a
+        >
+      </div>
+
+      <main class="dashboard-main">
+        <div class="dash-greeting-row">
+          <div>
+            <div class="dash-label">DASHBOARD OVERVIEW</div>
+            <h1 class="dash-greeting">
+              Hola, <span class="neon-text">Alejandro</span>
+            </h1>
+          </div>
+          <div class="level-badge">
+            <span>⚡</span>
+            <div>
+              <small>NIVEL DE USUARIO</small><strong>ELITE CYBER NILE</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="accounts-grid">
+          <div class="account-card green-card" onclick="showView('product')">
+            <div class="account-card-header">
+              <div class="acc-icon">💳</div>
+              <span class="acc-type">CORRIENTE</span>
+            </div>
+            <div class="acc-label">CUENTA CORRIENTE</div>
+            <div class="acc-balance" id="balance-corriente">$12,450.00</div>
+            <button class="btn-cyan">GESTIONAR</button>
+          </div>
+          <div class="account-card teal-card" onclick="showView('product')">
+            <div class="account-card-header">
+              <div class="acc-icon">💰</div>
+              <span class="acc-type">AHORROS</span>
+            </div>
+            <div class="acc-label">CUENTA DE AHORROS</div>
+            <div class="acc-balance" id="balance-ahorros">$5,300.20</div>
+            <button class="btn-cyan">GESTIONAR</button>
+          </div>
+          <div class="account-card dark-card" onclick="showView('product')">
+            <div class="account-card-header">
+              <div class="acc-icon">💳</div>
+              <span class="acc-type">CYBER CARD</span>
+            </div>
+            <div class="acc-label">TARJETA DE CRÉDITO</div>
+            <div class="credit-bars">
+              <div class="credit-row">
+                <span>DISPONIBLE</span
+                ><span class="neon-text" id="balance-credito">$2,400.00</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 24%"></div>
+              </div>
+              <div class="credit-row">
+                <span>LÍMITE</span><span>$10,000.00</span>
+              </div>
+            </div>
+            <button class="btn-neon">GESTIONAR</button>
+          </div>
+        </div>
+
+        <div class="dash-bottom">
+          <div class="activity-card">
+            <div class="activity-header">
+              <strong>ACTIVIDAD RECIENTE</strong>
+              <a href="#" class="neon-text">VER TODO</a>
+            </div>
+            <div class="activity-list" id="activity-list">
+              <div class="activity-item">
+                <div class="activity-icon shop">🛒</div>
+                <div class="activity-info">
+                  <div class="activity-name">Amazon Tech Store</div>
+                  <div class="activity-date">Ayer, 14:20 • Tech Purchase</div>
+                </div>
+                <div class="activity-amount negative">-$1,240.00</div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon salary">🏦</div>
+                <div class="activity-info">
+                  <div class="activity-name">Depósito de Nómina</div>
+                  <div class="activity-date">22 Oct, 09:00 • Salario</div>
+                </div>
+                <div class="activity-amount positive">+$4,500.00</div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon coffee">☕</div>
+                <div class="activity-info">
+                  <div class="activity-name">Cyber Coffee Lab</div>
+                  <div class="activity-date">21 Oct, 11:45 • Comida</div>
+                </div>
+                <div class="activity-amount negative">-$8.50</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="savings-goal-card">
+            <div class="goal-donut-wrap">
+              <svg class="goal-donut" viewBox="0 0 100 100">
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  fill="none"
+                  stroke="#1a1a2e"
+                  stroke-width="10"
+                />
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  fill="none"
+                  stroke="url(#donutGrad)"
+                  stroke-width="10"
+                  stroke-dasharray="211 251"
+                  stroke-linecap="round"
+                  transform="rotate(-90 50 50)"
+                />
+                <defs>
+                  <linearGradient
+                    id="donutGrad"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop offset="0%" style="stop-color: #00e5ff" />
+                    <stop offset="100%" style="stop-color: #ccff00" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="goal-percent">84%</div>
+            </div>
+            <div class="goal-info">
+              <div class="goal-label">META DE AHORRO: NEO-TOKYO TRIP</div>
+              <p>Faltan $1,200 para completar tu próxima gran aventura.</p>
+              <button class="btn-outline-sm" onclick="showView('deposit')">
+                APORTAR AHORA
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Mobile Bottom Nav -->
+      <div class="mobile-bottom-nav">
+        <button class="mbn-item active" onclick="showView('dashboard')">
+          ⊞<span>VAULT</span>
+        </button>
+        <button class="mbn-item" onclick="showView('transfer')">
+          ↔<span>WEALTH</span>
+        </button>
+        <button class="mbn-item" onclick="showView('product')">
+          💳<span>CARDS</span>
+        </button>
+        <button class="mbn-item" onclick="showView('profile')">
+          👤<span>PROFILE</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== PROFILE ====== -->
+    <div id="view-profile" class="view app-view">
+      <div class="inner-nav">
+        <button class="back-inner" onclick="showView('dashboard')">
+          ← Mi Perfil
+        </button>
+        <button class="more-btn">⋮</button>
+      </div>
+      <div class="profile-body">
+        <div class="profile-avatar-big">👤</div>
+        <div class="profile-name">ALEXIS VORTEX</div>
+        <div class="profile-level">NIVEL VANGUARDIA</div>
+
+        <div class="profile-tabs">
+          <button
+            class="ptab active"
+            onclick="switchProfileTab('personal', this)"
+          >
+            DATOS PERSONALES
+          </button>
+          <button class="ptab" onclick="switchProfileTab('security', this)">
+            SEGURIDAD
+          </button>
+        </div>
+
+        <div id="profile-personal" class="profile-tab-content">
+          <div class="form-group">
+            <label>NOMBRE COMPLETO</label>
+            <div class="input-wrap">
+              <input type="text" value="Alexis Vortex" />
+              <span class="input-icon-r">👤</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>NÚMERO DE DOCUMENTO</label>
+            <div class="input-wrap">
+              <input
+                type="text"
+                value="72105.884"
+                disabled
+                class="disabled-input"
+              />
+              <span class="input-icon-r">🪪</span>
+            </div>
+            <small class="input-hint"
+              >Este dato no se puede modificar por seguridad.</small
+            >
+          </div>
+          <div class="form-group">
+            <label>CORREO ELECTRÓNICO (USUARIO)</label>
+            <div class="input-wrap">
+              <input type="email" value="alexis.v@hapibank.io" />
+              <span class="input-icon-r">✉</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>CELULAR</label>
+            <div class="input-wrap">
+              <input type="tel" value="+34 600 000 000" />
+              <span class="input-icon-r">📞</span>
+            </div>
+          </div>
+          <a href="#" class="security-config-link"
+            >🔐 Configuración de Seguridad — Cambiar contraseña y accesos ›</a
+          >
+          <button class="btn-neon full" onclick="showSuccessModal('profile')">
+            GUARDAR CAMBIOS ⚡
+          </button>
+        </div>
+
+        <div id="profile-security" class="profile-tab-content hidden">
+          <div class="form-group">
+            <label>CONTRASEÑA ACTUAL</label>
+            <div class="input-wrap">
+              <input type="password" placeholder="••••••••" />
+              <span class="input-icon-r">🔒</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>NUEVA CONTRASEÑA</label>
+            <div class="input-wrap">
+              <input type="password" placeholder="••••••••" />
+              <span class="input-icon-r">🔒</span>
+            </div>
+          </div>
+          <button class="btn-neon full" onclick="showSuccessModal('profile')">
+            ACTUALIZAR CONTRASEÑA
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== PRODUCT VIEW ====== -->
+    <div id="view-product" class="view app-view">
+      <div class="inner-nav">
+        <button class="back-inner" onclick="showView('dashboard')">
+          ← Volver
+        </button>
+        <div class="inner-logo neon-text">HAPIBANK</div>
+        <button class="icon-btn">🔔</button>
+      </div>
+
+      <div class="product-view-body">
+        <div class="product-card-big">
+          <div class="product-card-type">TARJETA DE CRÉDITO</div>
+          <div class="product-card-num">
+            •••• 5678 <span class="contactless">📶</span>
+          </div>
+          <div class="product-card-label">SALDO ACTUAL</div>
+          <div class="product-card-amount" id="product-balance">$2,400.00</div>
+          <div class="product-card-meta">
+            <div><small>FECHA DE CORTE</small><span>15 de cada mes</span></div>
+            <div>
+              <small>PAGO MÍNIMO</small><span class="neon-text">$120.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-actions">
+          <button class="paction-btn active" onclick="showView('transfer')">
+            ▶ Transferir
+          </button>
+          <button class="paction-btn" onclick="showView('deposit')">
+            💳 Pagar
+          </button>
+          <button class="paction-btn" onclick="showView('simulator')">
+            📊 Adelanto
+          </button>
+          <button
+            class="paction-btn"
+            onclick="alert('Configuración de tarjeta')"
+          >
+            ⚙ Configuración
+          </button>
+        </div>
+
+        <div class="transactions-section">
+          <div class="transactions-header">
+            <strong>Historial de Transacciones</strong>
+            <a href="#" class="neon-text">VER TODO</a>
+          </div>
+          <div
+            class="transaction-item"
+            onclick="showView('transaction-detail')"
+          >
+            <div class="t-icon shop">🛒</div>
+            <div class="t-info">
+              <div>Amazon Tech Store</div>
+              <div class="t-date">24 Oct</div>
+            </div>
+            <div class="t-amount negative">-$1,240.00</div>
+          </div>
+          <div
+            class="transaction-item"
+            onclick="showView('transaction-detail')"
+          >
+            <div class="t-icon coffee">☕</div>
+            <div class="t-info">
+              <div>Cyber Coffee Lab</div>
+              <div class="t-date">23 Oct</div>
+            </div>
+            <div class="t-amount negative">-$8.50</div>
+          </div>
+          <div
+            class="transaction-item"
+            onclick="showView('transaction-detail')"
+          >
+            <div class="t-icon salary">🏦</div>
+            <div class="t-info">
+              <div>Depósito de Nómina</div>
+              <div class="t-date">22 Oct</div>
+            </div>
+            <div class="t-amount positive">+$4,500.00</div>
+          </div>
+          <div
+            class="transaction-item"
+            onclick="showView('transaction-detail')"
+          >
+            <div class="t-icon">🎬</div>
+            <div class="t-info">
+              <div>Netflix Neon</div>
+              <div class="t-date">20 Oct</div>
+            </div>
+            <div class="t-amount negative">-$12.99</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mobile-bottom-nav">
+        <button class="mbn-item" onclick="showView('dashboard')">
+          ⊞<span>VAULT</span>
+        </button>
+        <button class="mbn-item" onclick="showView('transfer')">
+          ↔<span>WEALTH</span>
+        </button>
+        <button class="mbn-item active" onclick="showView('product')">
+          💳<span>CARDS</span>
+        </button>
+        <button class="mbn-item" onclick="showView('profile')">
+          👤<span>PROFILE</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== TRANSACTION DETAIL ====== -->
+    <div id="view-transaction-detail" class="view app-view">
+      <div class="inner-nav">
+        <button class="back-inner" onclick="showView('product')">
+          ← Volver
+        </button>
+        <div class="inner-logo">Hapibank</div>
+        <button class="more-btn">⋮</button>
+      </div>
+      <div class="txn-detail-body">
+        <div class="txn-icon-big">🛒</div>
+        <div class="txn-amount-big">- $12.450,00</div>
+        <div class="txn-status confirmed">● CONFIRMADO</div>
+        <div class="txn-info-card">
+          <div class="txn-row">
+            <span>FECHA Y HORA</span><span>2024-05-24T14:32:00Z</span>
+          </div>
+          <div class="txn-row">
+            <span>NÚMERO DE REFERENCIA</span><span>AMZ-9921-XLP8</span>
+          </div>
+          <div class="txn-row">
+            <span>COMERCIO/SERVICIO</span><span>Amazon.com Marketplace</span>
+          </div>
+          <div class="txn-row">
+            <span>CATEGORÍA</span><span class="cat-badge">💻 Tecnología</span>
+          </div>
+        </div>
+        <div class="txn-card-used">
+          <div class="txn-card-name">Hapibank Platinum</div>
+          <div class="txn-card-num">•••• 8821</div>
+        </div>
+        <button class="btn-neon full">Descargar Comprobante</button>
+        <a href="#" class="cancel-link">REPORTAR UN PROBLEMA</a>
+      </div>
+    </div>
+
+    <!-- ====== TRANSFER ====== -->
+    <div id="view-transfer" class="view app-view">
+      <div class="inner-nav">
+        <button class="back-inner" onclick="showView('dashboard')">
+          ← Transfers
+        </button>
+        <button class="icon-btn">?</button>
+      </div>
+      <div class="transfer-body">
+        <div class="transfer-section">
+          <div class="transfer-label">
+            Origin Account <a href="#" class="neon-text">SELECT SOURCE</a>
+          </div>
+          <div class="source-options">
+            <div class="source-chip active">
+              <small>CUENTA CORRIENTE</small>
+              <strong id="src-corriente">$12,450.00</strong>
+            </div>
+            <div class="source-chip">
+              <small>CUENTA AHORROS</small>
+              <strong id="src-ahorros">$5,300.20</strong>
+            </div>
+            <div class="source-chip">
+              <small>CYBER CARD</small>
+              <strong id="src-credito">$2,400.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="dest-tabs">
+          <button class="dest-tab active" onclick="switchDestTab('mis', this)">
+            Mis Cuentas
+          </button>
+          <button class="dest-tab" onclick="switchDestTab('terceros', this)">
+            A Terceros
+          </button>
+        </div>
+        <div id="dest-mis">
+          <div class="dest-option" onclick="selectDest(this, 'ahorros')">
+            <div class="dest-icon">💰</div>
+            <div class="dest-info">
+              <strong>Cuenta Ahorros</strong><small>•••• 8842</small>
+            </div>
+            <span>›</span>
+          </div>
+          <div class="dest-option" onclick="selectDest(this, 'credito')">
+            <div class="dest-icon">💳</div>
+            <div class="dest-info">
+              <strong>Cyber Card</strong><small>••••1009</small>
+            </div>
+            <span>›</span>
+          </div>
+        </div>
+        <div id="dest-terceros" style="display: none">
+          <div class="form-group">
+            <label>NÚMERO DE CUENTA / USUARIO</label>
+            <div class="input-wrap">
+              <input type="text" placeholder="@usuario o número de cuenta" />
+            </div>
+          </div>
+        </div>
+
+        <div class="amount-section">
+          <div class="amount-label">AMOUNT TO SEND</div>
+          <div class="amount-display">
+            $<span id="transfer-amount-display">0.00</span>
+          </div>
+          <input
+            type="number"
+            id="transfer-amount-input"
+            placeholder="0.00"
+            oninput="updateTransferDisplay()"
+            class="amount-input"
+          />
+          <div class="concept-btn">Add a concept (Optional)</div>
+        </div>
+
+        <button class="btn-neon full" onclick="doTransfer()">
+          CONFIRMAR TRANSFERENCIA →
+        </button>
+      </div>
+
+      <div class="mobile-bottom-nav">
+        <button class="mbn-item" onclick="showView('dashboard')">
+          ⊞<span>DASHBOARD</span>
+        </button>
+        <button class="mbn-item active">↔<span>TRANSFERS</span></button>
+        <button class="mbn-item" onclick="showView('product')">
+          💳<span>CARDS</span>
+        </button>
+        <button class="mbn-item">⚙<span>SETTINGS</span></button>
+      </div>
+    </div>
+
+    <!-- ====== DEPOSIT ====== -->
+    <div id="view-deposit" class="view app-view">
+      <div class="inner-nav">
+        <button class="back-inner" onclick="showView('dashboard')">
+          ← Consignar Dinero
+        </button>
+        <div class="inner-logo neon-text">Hapibank</div>
+      </div>
+      <div class="deposit-body">
+        <div class="deposit-label">DESTINO DE LA CONSIGNACIÓN</div>
+        <div class="deposit-options">
+          <div class="deposit-opt selected" onclick="selectDepositOpt(this)">
+            <strong>Cuenta de Ahorros</strong><small>•••• 1234</small>
+            <div class="opt-indicator">●</div>
+          </div>
+          <div class="deposit-opt" onclick="selectDepositOpt(this)">
+            <strong>Cuenta Corriente</strong><small>•••• 5678</small>
+          </div>
+        </div>
+        <div class="deposit-amount-label">Monto a consignar</div>
+        <div class="deposit-amount-row">
+          <span class="currency-sign neon-text">$</span>
+          <span class="deposit-amount" id="deposit-display">0</span>
+        </div>
+        <p class="deposit-hint">
+          El monto debe ser un valor positivo mayor a cero.
+        </p>
+        <div class="quick-amounts">
+          <button class="quick-btn" onclick="setDeposit(50000)">$50.000</button>
+          <button class="quick-btn" onclick="setDeposit(100000)">
+            $100.000
+          </button>
+          <button class="quick-btn" onclick="setDeposit(500000)">
+            $500.000
+          </button>
+        </div>
+        <input
+          type="number"
+          id="deposit-input"
+          placeholder="Monto personalizado"
+          class="amount-input"
+          oninput="updateDeposit()"
+        />
+        <button class="btn-neon full" onclick="doDeposit()">
+          Confirmar Consignación
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== WITHDRAWAL ====== -->
+    <div id="view-withdrawal" class="view app-view">
+      <div class="inner-nav">
+        <button class="back-inner" onclick="showView('dashboard')">
+          ← Retiro sin Tarjeta
+        </button>
+        <div class="inner-logo">HAPIBANK</div>
+        <button class="icon-btn">?</button>
+      </div>
+      <div class="withdrawal-body">
+        <div class="withdrawal-tabs">
+          <button class="wtab active">RETIRO</button>
+          <button class="wtab">ADELANTO</button>
+        </div>
+        <div class="withdrawal-label">MONTO A RETIRAR</div>
+        <div class="withdrawal-amount" id="withdrawal-display">$200.00</div>
+        <div class="quick-amounts">
+          <button class="quick-btn" onclick="setWithdrawal(20)">$20</button>
+          <button class="quick-btn" onclick="setWithdrawal(50)">$50</button>
+          <button class="quick-btn" onclick="setWithdrawal(100)">$100</button>
+          <button class="quick-btn active" onclick="setWithdrawal(200)">
+            $200
+          </button>
+        </div>
+        <div class="numpad">
+          <button class="numpad-key" onclick="numpadInput('1')">1</button>
+          <button class="numpad-key" onclick="numpadInput('2')">2</button>
+          <button class="numpad-key" onclick="numpadInput('3')">3</button>
+          <button class="numpad-key" onclick="numpadInput('4')">4</button>
+          <button class="numpad-key" onclick="numpadInput('5')">5</button>
+          <button class="numpad-key" onclick="numpadInput('6')">6</button>
+          <button class="numpad-key" onclick="numpadInput('7')">7</button>
+          <button class="numpad-key" onclick="numpadInput('8')">8</button>
+          <button class="numpad-key" onclick="numpadInput('9')">9</button>
+          <button class="numpad-key" onclick="numpadClear()">×</button>
+          <button class="numpad-key" onclick="numpadInput('0')">0</button>
+          <button class="numpad-key delete" onclick="numpadDelete()">⌫</button>
+        </div>
+        <div class="confirm-code-hint">● CONFIRMACIÓN DE RETIRO</div>
+        <button class="btn-neon full" onclick="doWithdrawal()">
+          GENERAR RETIRO
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== SIMULATOR ====== -->
+    <div id="view-simulator" class="view app-view">
+      <div class="inner-nav">
+        <button class="back-inner" onclick="showView('product')">
+          ← Nueva Compra - Tarjeta de Crédito
+        </button>
+        <button class="icon-btn">?</button>
+      </div>
+      <div class="sim-body">
+        <div class="sim-header-card">
+          <div class="sim-label">SIMULADOR HAPI</div>
+          <div class="sim-title">Divide y Conquista.</div>
+          <div class="sim-icon">⊞×<br />+＝</div>
+        </div>
+        <div class="form-group">
+          <label>COMERCIO / CONCEPTO</label>
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="sim-merchant"
+              placeholder="Ej: Amazon, Apple Store..."
+            />
+            <span class="input-icon-r">🏪</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>MONTO DE LA COMPRA</label>
+          <div class="sim-amount-input">
+            <span class="currency-sign neon-text">$</span>
+            <input
+              type="number"
+              id="sim-amount"
+              placeholder="0.00"
+              oninput="calcSimulator()"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label
+            >DIFERIR PAGO A
+            <span class="neon-text" id="sim-cuotas-label"
+              >12 cuotas</span
+            ></label
+          >
+          <input
+            type="range"
+            id="sim-slider"
+            min="1"
+            max="24"
+            value="12"
+            oninput="updateSimSlider()"
+            class="sim-slider"
+          />
+          <div class="sim-slider-labels">
+            <span>1 cuota</span><span>11</span><span>24</span
+            ><span>36 cuotas</span>
+          </div>
+        </div>
+        <div class="cuota-presets">
+          <button class="cuota-btn" onclick="setCuotas(3)">3</button>
+          <button class="cuota-btn" onclick="setCuotas(6)">6</button>
+          <button class="cuota-btn active" onclick="setCuotas(12)">12</button>
+          <button class="cuota-btn" onclick="setCuotas(24)">24</button>
+        </div>
+        <div class="sim-result-card">
+          <div class="sim-result-label">CUOTA MENSUAL ESTIMADA</div>
+          <div class="sim-result-amount neon-text" id="sim-result">
+            $0.00 <small>/mes</small>
+          </div>
+        </div>
+        <button class="btn-neon full" onclick="showSuccessModal('transfer')">
+          Confirmar Compra →
+        </button>
+        <p class="reg-terms">SUJETO A TÉRMINOS Y CONDICIONES DE HAPIBANK</p>
+      </div>
+      <div class="mobile-bottom-nav">
+        <button class="mbn-item active">⊞<span>SIMULADOR</span></button>
+        <button class="mbn-item" onclick="showView('product')">
+          💳<span>TARJETAS</span>
+        </button>
+        <button class="mbn-item">📊<span>MOVIMIENTOS</span></button>
+        <button class="mbn-item" onclick="showView('profile')">
+          👤<span>PERFIL</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== SUCCESS MODAL ====== -->
+    <div id="success-modal" class="modal-overlay hidden">
+      <div class="success-modal-card">
+        <div class="success-icon-glow">✓</div>
+        <div class="success-title" id="success-title">¡Listo!</div>
+        <div class="success-sub" id="success-sub">OPERACIÓN EXITOSA</div>
+        <div class="success-details" id="success-details">
+          <div class="success-detail-row">
+            <span>MONTO ENVIADO</span
+            ><span id="s-amount" class="neon-text">$1,200.00</span>
+          </div>
+          <div class="success-detail-row">
+            <span>CONCEPTO</span><span id="s-concept">Transferencia</span>
+          </div>
+          <div class="success-detail-row">
+            <span>CÓDIGO DE RETIRO</span><span class="mono">4588 — 9921</span>
+          </div>
+          <div class="success-detail-row">
+            <span>FECHA</span><span>24 Oct 2023, 14:20</span>
+          </div>
+          <div class="success-detail-row">
+            <span>REFERENCIA</span><span class="mono">#HP-8829-001X</span>
+          </div>
+        </div>
+        <button class="btn-neon full" onclick="closeSuccessModal()">
+          Compartir Comprobante
+        </button>
+        <a href="#" class="cancel-link" onclick="closeSuccessModal()"
+          >Ir al Inicio</a
+        >
+      </div>
+    </div>
+    <script src="app/app.js"></script>
+  </body>
+</html>
